@@ -493,12 +493,12 @@ REIB vs REISUB
     raider       (гуевый шредер файлов)
     archlinux-wallpaper (некоторые дефолтные обои)
     guvcview     (гуй вебкамеры) (раньше был еще `cheese` - он более юзер-френдли но остался только в AUR)
+    jdupes       (дедупликатор файлов) (раньше был только в AUR, но теперь и в основном репозитории арча тоже)
 Гуи архиватора. Выбери между
     engrampa    или    xarchiver
         Обычно стоит один из них. Если ставишь другой,
         удали предыдущий, чтобы ассоциации переставились.
 AUR:
-    jdupes       (дедупликатор файлов)
     visual-studio-code-bin
     elementary-xfce-icons
     onlyoffice-bin   (на manjaro: onlyoffice-desktopeditors)
@@ -1578,6 +1578,7 @@ systemd-analyze blame
     git config --global user.name "HolyBlackCat"
     git config --global user.email "holyblckcat@gmail.com"
     git config --global core.editor nano
+    git config --global sequence.editor 'code -w' # Редактор для интерактивного ребейза. Можно то же самое в `core.editor` написать если хочешь. Нужно поставить плагин Gitless (или противный GitLens) чтобы работало.
     git config --global merge.tool kdiff3 # Запускать командой `git mergetool` когда есть конфликты.
     git config --global diff.guitool kdiff3
 Дефолтное имя ветки, если тебе это важно:
@@ -2096,13 +2097,28 @@ Mount разделов в xfce без рутовых прав
 Туда пишем это: (из https://superuser.com/q/1192269)
     // Allow udisks2 to mount devices without authentication for users in the "wheel" group.
     polkit.addRule(function(action, subject) {
-        if ((action.id == "org.freedesktop.udisks2.filesystem-mount-system" ||
-             action.id == "org.freedesktop.udisks2.filesystem-mount") &&
-            subject.isInGroup("wheel")) {
+        if (
+            subject.local && subject.active && subject.isInGroup("wheel") &&
+            (
+                action.id == "org.freedesktop.udisks2.filesystem-mount-system" ||
+                action.id == "org.freedesktop.udisks2.filesystem-mount" ||
+                action.id == "org.freedesktop.udisks2.encrypted-unlock-system"
+            )
+        )
+        {
             return polkit.Result.YES;
         }
     });
 Потом ребут.
+Есть еще вариант для старого polkit, сейчас вроде уже не работает:
+    sudo nano /etc/polkit-1/localauthority/50-local.d/10-disk-mounting.pkla
+    Туда пишем:
+        [udisks]
+        Identity=unix-group:wheel
+        Action=org.freedesktop.udisks2.*
+        ResultAny=yes
+        ResultInactive=no
+        ResultActive=yes
 
 
 [bug-workaround] [crash]
@@ -2250,17 +2266,6 @@ sudo nano /etc/dnf/dnf.conf
 		max_parallel_downloads=6
 	Меняем дефолтное действие с no на yes:
 		defaultyes=True
-
-[fedora]
-Разрешаем монтировать диски без админских прав.
-	sudo nano /etc/polkit-1/localauthority/50-local.d/10-disk-mounting.pkla
-Туда пишем:
-    [udisks]
-    Identity=unix-group:wheel
-    Action=org.freedesktop.udisks2.*
-    ResultAny=yes
-    ResultInactive=no
-    ResultActive=yes
 
 [fedora] [-initial-setup]
 Лечим двойной логин при запуске (настраиваем имя ПК)
@@ -2517,7 +2522,6 @@ sudo nano /etc/dnf/dnf.conf
                    в некоторых - надо вместо этого дописывать себя в /etc/sudoers.d
         Обрати внимание, что есть основная группа, которая обычно совпадает с именем пользователя - это `-g` в нижнем регистре.
         А есть дополнительные группы `-G` - тут больше подходят они. Можно несколько через запятую.
-
 Задаем пароль:
     sudo passwd USERNAME
 Задаем нормальный шелл:
@@ -2652,15 +2656,17 @@ mkdir -p $DIR
 
 [-initial-setup] [keyd] [copilot] [keyboard] [hotkeys]
 Мапим кнопку Copilot отбратно в правый Ctrl
-sudo apt keyd
+sudo pacman -S keyd
 sudo nano /etc/keyd/default.conf
 Туда вставляем такой конфиг:
     [ids]
     *
     [main]
-    f23+leftshift+leftmeta = layer(control)
-На всякий случай перезапускаем:
-    systemctl restart keyd
+    f23+leftshift+leftmeta = rightcontrol
+Есть еще второй вариант: `layer(control)` вместо `rightcontrol`, но он дает левый Ctrl вместо правого. Хз, есть ли еще какая-то разница.
+Запускаем:
+    systemctl enable keyd
+    systemctl start keyd
 
 [ssd] [smart]
 Смотрим статистику S.M.A.R.T. у диска/ssd
@@ -2752,7 +2758,7 @@ sudo systemctl start cups
 [jdupes] [duplicates]
 Убираем дубликаты файлов
 Поставь:
-    yay -s jdupes
+    pacman -S jdupes
 Проверить на дубликаты: (`-r` - рекурсивно)
     jdupes -r папки...
 Дефолтное поведение - ничего не делать, только вывести найденные дубликаты.
