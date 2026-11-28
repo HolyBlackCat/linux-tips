@@ -640,7 +640,7 @@ High DPI: (4к)
 Моно:      Monospace Regular  9 или 10 (noto mono?)      ,    или Consolas 10 или Andale Mono 10
 Заголовки: Sans Bold          9 или 10 (noto sans bold?) ,    или Verdana Bold 9, или Trebuchet MS Bold 9
 Терминал:  Monospace Regular 10 или 11 (noto mono?)
-Хинтинг: light на hidpi, medium на обычном?
+Хинтинг: light на hidpi 4к, medium на hidpi ноуте и на обычном?
 Субпиксельное сглаживание - везде RGB?
 Здесь ноут считается за hidpi.
 
@@ -665,10 +665,16 @@ High DPI: (4к)
 Чтобы ноут не грелся и ел меньше батареи
 Сомнительно, лучше не ставь ничего отсюда.
 Вариант 1:
-    !!! tlp 1.9 автоматически запускается в performance mode когда работает от розетки, что аж вентиляторы гудят. Правь конфиг или совсем не ставь.
-    sudo apt install tlp
+    # !!! tlp 1.9 автоматически запускается в performance mode когда работает от розетки, что аж вентиляторы гудят. Правь конфиг или совсем не ставь.
+    sudo pacman -S tlp
     sudo tlp start
-    sudo systemctl enable tlp.service
+    sudo systemctl enable tlp
+    Убираем автоматический перформанс мод:
+        sudo nano /etc/tlp.conf
+        Там раскомментируем:
+            TLP_PROFILE_AC=BAL
+            TLP_PROFILE_BAT=SAV
+        Тут важно, что `BAL` заменяет дефолтный `PRF` перформанс мод.
 Вариант 2:
     sudo apt install laptop-mode-tools
     Ребут
