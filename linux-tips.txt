@@ -1848,13 +1848,6 @@ Virtualbox тормозит на BTRFS, из-за его copy-on-write. Как �
 Теперь в список можно будет добавить свое устройство. Если будешь добавлять мышку, приготовься к невидимому курсору, и тому,
 что мышка не будет работать снаружи машины, пока она работает. Невидимый курсор лечится в `Win->"Mouse"??->Additional mouse settings->Pointer trail=yes`.
 
-[audacious] [visual-customization] [winamp]
-В audacious классический скин от winamp-а
-Скачать отсюда: https://www.opendesktop.org/p/1008329/
-Zip-архив скопировать в:
-    (для всех) /usr/local/share/audacious/Skins/
-    (для себя) ~/.local/share/audacious/Skins/
-
 [-useful-packages] [man] [gui]
 Смотрим man pages в браузере:
     sudo apt install groff #Проверь, нужен ли. Скорее да чем нет.
