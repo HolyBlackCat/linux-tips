@@ -515,9 +515,10 @@ AUR:
 [vpn] [amnezia]
 Ставим amnezia vpn
 yay -S amneziavpn-bin systemd-resolved
+systemctl enable --now AmneziaVPN
 В гуе в настройках переключается автозапуск, и там же можно сделать сворачивание в трей при автозапуске.
 Без `systemd-resolved` ломается dns.
-Он еще ставит сервис, который можно включить: `systemctl enable --now AmneziaVPN`. Хз, зачем он, может без него не работает?
+Без включения службы AmneziaVPN явно отказывается включаться и ругается на отсутствие этой службы.
 
 [fonts]
 Куда ставить шрифты
