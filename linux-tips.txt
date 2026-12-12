@@ -744,7 +744,7 @@ LANG= sudo grub-mkconfig -o /boot/grub/grub.cfg
 [-initial-setup] [videocard] [drivers] [nvidia] [white-screen]
 Ставим драйвер от NVidia
 Arch, новые карточки:
-    pacman -S --needed nvidia-open-dkms linux-headers nvidia-prime nvidia-settings lib32-nvidia-utils
+    pacman -S --needed nvidia-open-dkms linux-headers nvidia-prime nvidia-settings nvidia-container-toolkit lib32-nvidia-utils
     Есть два драйвера, опенсурсный и обычный. Опернсурсный вроде как лучше, но работает только для новых видюх. Читай тут: https://wiki.archlinux.org/title/NVIDIA
     Оперсурсный:
         nvidia-open-dkms - есть еще `nvidia-open` без DKMS, но он только для ванильного ядра. А если у тебя LTS, то придется брать DKMS.
@@ -755,6 +755,7 @@ Arch, новые карточки:
         lib32-nvidia-utils - важен для стима, без него у меня не запускались игры на дискретной карте.
         nvidia-settings - гуй настроек.
         nvidia-prime - мелкий скрипт для запуска на дискретной карте. Не нужен, если карточка одна.
+        nvidia-container-toolkit - для проброса видеокарты в контейнеры.
 Arch, старые карточки:
     Тут выясни, какая версия дров нужна: https://wiki.archlinux.org/title/NVIDIA
     Конкретно `nvidia-340xx` в AUR сломанные (проверил 08.08.2026), вместо этого используй эту репу: https://github.com/MichelBoucey/nvidia-340xx
@@ -2464,6 +2465,7 @@ sudo nano /etc/dnf/dnf.conf
                 --device-cgroup-rule='c 226:* rwm' \
                 --group-add keep-groups
         Добавить для Nvidia: (вроде в `podman run` это потом тоже можно; хз, нужно в оба места или в одно)
+            # Нужно поставить:  sudo pacman -S nvidia-container-toolkit
             --gpus all
         Если вдруг приложения не будут стартовать, на хосте запусти эту команду:
             podman:
@@ -2471,8 +2473,8 @@ sudo nano /etc/dnf/dnf.conf
             докер:
                 xhost +local:docker
             На podman она у меня отваливается на каждый ребут, а на докере жила какое-то время и отваливалась рандомно.
-    Дефолтный юзер (можно потом поменять - сначала лучше не указывать, потому что в image нет твоего юзернейма)
-        -u <USERNAME>
+    Дефолтный юзер (можно потом поменять, но с трудом) (на контейнерах с убунту есть юзер с названием ubuntu)
+        -u ubuntu
 Запустить контейнер:
     podman container start <CONTAINER>
 Остановить контейнер:
