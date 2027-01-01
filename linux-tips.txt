@@ -375,6 +375,7 @@ REIB vs REISUB
     man
         есть еще `man-pages-ru`, но я б не ставил
     nano nano-syntax-highlighting
+    noto-fonts{,-cjk}  (Полезные шрифты. Без cjk обычно само подтягивается как зависимость, а вот с cjk нужно вручную.)
     {firefox,thunderbird}{,-i18n-{en-us,ru}}
         Пакеты локализации нужны только на арче. На остальных - просто `firefox thunderbird`.
     google-chrome
