@@ -684,6 +684,9 @@ High DPI: (4к)
             TLP_PROFILE_AC=BAL
             TLP_PROFILE_BAT=SAV
         Тут важно, что `BAL` заменяет дефолтный `PRF` перформанс мод.
+        Еще можно сделать так, чтобы отключить буст процессора:
+            Но лучше посмотри, нельзя ли его чуть-чуть убавить в биосе. На сокете AM5 можно, задав негативный precision boost override, или как-то так.
+            CPU_BOOST_ON_BAL=0
 Вариант 2:
     sudo apt install laptop-mode-tools
     Ребут
